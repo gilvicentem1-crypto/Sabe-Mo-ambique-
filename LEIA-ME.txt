@@ -1,0 +1,5 @@
+PWA "Sabe Mocambique?"
+
+GitHub Pages: criar um repositorio, carregar todos estes ficheiros na raiz,
+Settings > Pages > Deploy from a branch > main / root. Abrir o endereco https no telemovel e instalar.
+Ao alterar ficheiros, mudar a versao em sw.js.

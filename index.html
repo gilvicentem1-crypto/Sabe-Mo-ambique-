@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sabe Moçambique?</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#00704a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="claude:search" content="Jogo de perguntas e respostas em português sobre história, geografia e cultura de Moçambique, cultura geral, matemática e água e saneamento. Cada ronda tem perguntas de escolha múltipla, pontuação no final e revisão dos erros. Também chamado quiz ou trivia.">
+<style>
+:root{--bg:#f7f3ea;--card:#fff;--ink:#1c1a17;--mut:#6b655c;--line:#e2dacb;--acc:#00704a;--on:#fff;--ok:#d9f0e2;--no:#fbdedb;--red:#c8102e;--yel:#f6c945}
+@media (prefers-color-scheme:dark){:root{--bg:#141311;--card:#1f1d1a;--ink:#f3efe6;--mut:#a9a297;--line:#37332d;--acc:#35b886;--on:#08130e;--ok:#163d2a;--no:#4a1e1c;--red:#ff6b6b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{background:var(--bg);border-radius:18px;margin-top:14px!important;margin-bottom:24px!important;width:calc(100% - 24px)}
+input[type=text]{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;width:100%;margin-bottom:10px}
+ol{padding-left:24px}li{margin-bottom:8px}
+body[data-f="menu"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M40%208%2072%2040%2040%2072%208%2040ZM40%2026%2054%2040%2040%2054%2026%2040Z%27/%3E%3C/svg%3E"),linear-gradient(160deg,#00704a,#12231c) fixed;background-color:#12231c}
+body[data-f="mix"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2020%2020%200%2040%2020%2060%200%2080%2020M0%2060%2020%2040%2040%2060%2060%2040%2080%2060%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2770%27%20r%3D%274%27/%3E%3C/svg%3E"),linear-gradient(160deg,#9b1c31,#3a1d10) fixed;background-color:#3a1d10}
+body[data-f="hist"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M40%2016l6%2017h18l-15%2011%206%2018-15-11-15%2011%206-18-15-11h18Z%27/%3E%3C/svg%3E"),linear-gradient(160deg,#7a4a14,#2e1c0b) fixed;background-color:#2e1c0b}
+body[data-f="geo"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2020Q20%200%2040%2020T80%2020M0%2045Q20%2025%2040%2045T80%2045M0%2070Q20%2050%2040%2070T80%2070%27/%3E%3C/svg%3E"),linear-gradient(160deg,#1f6b3a,#0c2b22) fixed;background-color:#0c2b22}
+body[data-f="geral"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2740%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%2740%27%20cy%3D%2740%27%20rx%3D%2734%27%20ry%3D%2710%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%278%27%20r%3D%272%27/%3E%3C/svg%3E"),linear-gradient(160deg,#4b2a85,#1c1136) fixed;background-color:#1c1136}
+body[data-f="mat"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%200H80V80H0ZM14%2026h16M22%2018v16M50%2020l14%2014M64%2020%2050%2034M14%2058h16M50%2054h16M50%2064h16%27/%3E%3C/svg%3E"),linear-gradient(160deg,#173f7a,#0a1830) fixed;background-color:#0a1830}
+body[data-f="agua"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M22%2012c8%2012%2012%2018%2012%2024a12%2012%200%2001-24%200c0-6%204-12%2012-24ZM40%2066q10-8%2020%200t20%200%27/%3E%3C/svg%3E"),linear-gradient(160deg,#04708c,#06283a) fixed;background-color:#06283a}
+.faixa{height:12px;background:repeating-linear-gradient(90deg,var(--acc) 0 36px,#111 36px 48px,var(--yel) 48px 72px,var(--red) 72px 96px)}
+main{max-width:620px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:2rem;margin:8px 0 2px;letter-spacing:-.02em}h2{font-size:1.25rem;margin:0 0 14px}
+.sub{color:var(--mut);margin:0 0 18px}
+button{font:inherit;color:inherit;cursor:pointer;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;width:100%;text-align:left;margin-bottom:10px}
+button:hover:not(:disabled){border-color:var(--acc)}button:focus-visible{outline:3px solid var(--yel)}button:disabled{cursor:default}
+button small{display:block;color:var(--mut);font-size:.85rem}
+.go{background:var(--acc);border-color:var(--acc);color:var(--on);text-align:center;font-weight:700}
+.escolhida{border-color:var(--yel);background:#f6c94533}.certa{background:var(--ok);border-color:var(--acc)}.errada{background:var(--no);border-color:var(--red)}
+.topo{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem;font-variant-numeric:tabular-nums}
+.barra{height:6px;background:var(--line);border-radius:3px;margin:8px 0 18px;overflow:hidden}.barra i{display:block;height:100%;background:var(--acc)}
+.nota{font-size:3.2rem;font-weight:800;margin:6px 0;color:var(--acc)}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+label{display:flex;gap:10px;align-items:center;margin:4px 0 16px}label input{width:20px;height:20px}
+</style>
+<div class="faixa"></div>
+<main id="app" aria-live="polite"></main>
+<script src="perguntas.js"></script>
+<script>
+// Formato: [pergunta, resposta CERTA, errada, errada, errada, explicação]
+const NOMES={mix:["Mistura","Sobretudo Moçambique, com um pouco de tudo"],hist:["História de Moçambique","Resistência, luta e independência"],geo:["Geografia e cultura de Moçambique","Províncias, rios, artes e sabores"],geral:["Cultura geral","O mundo à nossa volta"],mat:["Matemática","Cálculo e raciocínio"],agua:["Água e saneamento","Tratamento e saúde"]};
+function tirar(k,n){
+  let v=[];try{v=JSON.parse(localStorage.getItem("quiz-mz-vistas"))||[]}catch(e){}
+  const vistas=new Set(v),novas=baralhar(Q[k].filter(q=>!vistas.has(q[0])));
+  if(novas.length<n){Q[k].forEach(q=>vistas.delete(q[0]));novas.push(...baralhar(Q[k].filter(q=>!novas.includes(q))))}
+  const r=novas.slice(0,n);r.forEach(q=>vistas.add(q[0]));
+  try{localStorage.setItem("quiz-mz-vistas",JSON.stringify([...vistas]))}catch(e){}
+  return r;
+}
+const app=document.getElementById("app");
+let S={ecra:"menu",timer:false},rel;
+const baralhar=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ler=c=>{try{return +localStorage.getItem("quiz-mz-"+c)||0}catch(e){return 0}};
+const gravar=(c,v)=>{try{localStorage.setItem("quiz-mz-"+c,v)}catch(e){}};
+function el(tag,txt,cls,fn){const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;if(fn)e.onclick=fn;app.append(e);return e}
+// Sons gerados no próprio telemóvel (sem ficheiros)
+let audio,pulso,espera,som=true;
+try{som=localStorage.getItem("quiz-mz-som")!=="0"}catch(e){}
+function nota(freq,quando,dur,tipo,vol){
+  if(!som||!audio)return;const t=audio.currentTime+quando,o=audio.createOscillator(),g=audio.createGain();
+  o.type=tipo;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+.05);
+}
+function ligarAudio(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()?.catch(()=>{})}catch(e){}}
+const batida=()=>{nota(70,0,.18,"sine",.25);nota(65,.22,.18,"sine",.18);nota(440,.7,.12,"triangle",.04)};
+const rufar=()=>{for(let i=0;i<12;i++)nota(110+i*12,i*.075,.09,"sawtooth",.05+i*.006)};
+const somCerto=()=>[523,659,784,1047].forEach((f,i)=>nota(f,i*.09,.3,"triangle",.2));
+const somErro=()=>{nota(196,0,.3,"sawtooth",.18);nota(131,.22,.55,"sawtooth",.18)};
+function comecar(c){
+  ligarAudio();
+  let p;
+  if(c==="mix"){const n={hist:3,geo:3,geral:2,mat:1,agua:1};p=baralhar(Object.keys(n).flatMap(k=>tirar(k,n[k])))}
+  else p=tirar(c,10);
+  S={ecra:"jogo",cat:c,timer:S.timer,i:0,pontos:0,erros:[],tempo:0,
+     p:p.map(q=>({q:q[0],c:q[1],o:baralhar(q.slice(1,5)),x:q[5]}))};
+  nova();
+}
+function nova(){S.esc=undefined;S.sel=undefined;S.resta=20;S.ini=Date.now();desenhar()}
+function responder(o){
+  if(S.esc!==undefined||S.sel!==undefined)return;
+  S.sel=o;S.tempo+=Math.min(Date.now()-S.ini,600000);desenhar();rufar();
+  espera=setTimeout(revelar,1000);
+}
+function revelar(){
+  const q=S.p[S.i],o=S.sel;S.esc=o;
+  if(o===q.c){S.pontos++;somCerto()}else{S.erros.push({q:q.q,o,c:q.c,x:q.x});somErro()}
+  desenhar();
+}
+const tabela=c=>{try{return JSON.parse(localStorage.getItem("quiz-mz-rank-"+c))||[]}catch(e){return[]}};
+function registar(nome){
+  const r={nome,pontos:S.pontos,tempo:Math.round(S.tempo/1000),rel:S.timer,data:new Date().toLocaleDateString("pt")};
+  const l=[...tabela(S.cat),r].sort((a,b)=>b.pontos-a.pontos||a.tempo-b.tempo).slice(0,10);
+  try{localStorage.setItem("quiz-mz-rank-"+S.cat,JSON.stringify(l));localStorage.setItem("quiz-mz-nome",nome)}catch(e){}
+  S.guardado=true;S={ecra:"rank",cat:S.cat,timer:S.timer,volta:S};desenhar();
+}
+function seguir(){
+  if(++S.i<S.p.length)return nova();
+  S.ecra="fim";S.recorde=S.pontos>ler(S.cat);if(S.recorde)gravar(S.cat,S.pontos);desenhar();
+}
+function desenhar(){
+  clearInterval(rel);clearInterval(pulso);clearTimeout(espera);app.textContent="";
+  document.body.dataset.f=S.cat&&S.ecra!=="menu"?S.cat:"menu";
+  if(S.ecra==="menu"){
+    el("h1","Sabe Moçambique?");el("p","10 perguntas por ronda. Escolha um tema.","sub");
+    for(const k in NOMES){const b=el("button",NOMES[k][0],k==="mix"?"go":"",()=>comecar(k));
+      const s=document.createElement("small");s.textContent=NOMES[k][1]+(ler(k)?" · Recorde: "+ler(k):"");if(k==="mix")s.style.color="inherit";b.append(s)}
+    el("button","🏆 Ranking","",()=>{S={ecra:"rank",cat:"mix",timer:S.timer};desenhar()});
+    el("button",som?"🔊 Som ligado":"🔇 Som desligado","",()=>{som=!som;try{localStorage.setItem("quiz-mz-som",som?"1":"0")}catch(e){}desenhar()});
+    const l=el("label"),c=document.createElement("input");c.type="checkbox";c.checked=S.timer;c.onchange=()=>S.timer=c.checked;l.append(c,"Contra-relógio (20 s por pergunta)");
+    el("p",Object.values(Q).reduce((t,a)=>t+a.length,0)+" perguntas no total.","sub");
+    if(convite)el("button","📲 Instalar aplicação","go",async()=>{convite.prompt();await convite.userChoice;convite=null;desenhar()});
+    else if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)el("p","Para instalar no iPhone: Partilhar → Adicionar ao ecrã principal.","sub");
+  }else if(S.ecra==="jogo"){
+    const q=S.p[S.i],feito=S.esc!==undefined,preso=feito||S.sel!==undefined;
+    const t=el("div",null,"topo"),a=document.createElement("span"),b=document.createElement("span");
+    a.textContent="Pergunta "+(S.i+1)+" de "+S.p.length;
+    const info=()=>b.textContent=(S.timer&&!preso?"⏱ "+S.resta+" s · ":"")+"Pontos: "+S.pontos;info();t.append(a,b);
+    const bar=el("div",null,"barra"),f=document.createElement("i");f.style.width=(S.i+feito)/S.p.length*100+"%";bar.append(f);
+    el("h2",q.q);
+    for(const o of q.o){const cls=!feito?(o===S.sel?"escolhida":""):o===q.c?"certa":o===S.esc?"errada":"";
+      el("button",(cls==="certa"?"✓ ":cls==="errada"?"✗ ":"")+o,cls,()=>responder(o)).disabled=preso}
+    if(feito){el("p",(S.esc===q.c?"Certo! ":S.esc===null?"Tempo esgotado. ":"Errado. ")+q.x);el("button",S.i+1<S.p.length?"Próxima pergunta":"Ver pontuação","go",seguir)}
+    else if(preso){el("p","🥁 E a resposta é…");espera=setTimeout(revelar,1000)}
+    else{batida();pulso=setInterval(batida,1400);if(S.timer)rel=setInterval(()=>{if(--S.resta<=0)responder(null);else info()},1000)}
+    el("button","Sair para o menu","",()=>{S={ecra:"menu",timer:S.timer};desenhar()});
+  }else if(S.ecra==="rank"){
+    el("h1","🏆 Ranking");el("p","10 melhores neste aparelho. Empate decide-se pelo tempo.","sub");
+    const sel=document.createElement("select");sel.style.cssText="font:inherit;width:100%;padding:12px;border-radius:12px;margin-bottom:12px";
+    for(const k in NOMES)sel.add(new Option(NOMES[k][0],k,false,k===S.cat));
+    sel.onchange=()=>{S.cat=sel.value;desenhar()};app.append(sel);
+    const l=tabela(S.cat);
+    if(!l.length)el("p","Ainda não há resultados. Jogue uma ronda!");
+    else{const ol=el("ol");for(const r of l){const li=document.createElement("li");li.textContent=r.nome+" — "+r.pontos+"/10 · "+r.tempo+" s"+(r.rel?" ⏱":"")+" · "+r.data;ol.append(li)}}
+    el("button","Voltar ao menu","go",()=>{S={ecra:"menu",timer:S.timer};desenhar()});
+  }else{
+    const n=S.p.length,r=S.pontos/n;
+    el("p",NOMES[S.cat][0],"sub");el("div",S.pontos+" / "+n,"nota");
+    el("h2",r===1?"Perfeito!":r>=.7?"Muito bom!":r>=.5?"Bom, mas dá para subir.":"Continue a praticar.");
+    if(S.recorde)el("p","🏆 Novo recorde neste tema.");
+    if(!S.guardado){const i=el("input");i.type="text";i.maxLength=20;i.placeholder="O seu nome";i.setAttribute("aria-label","O seu nome para o ranking");
+      try{i.value=localStorage.getItem("quiz-mz-nome")||""}catch(e){}
+      el("button","Guardar no ranking","go",()=>registar(i.value.trim()||"Anónimo"))}
+    el("button","Jogar de novo","go",()=>comecar(S.cat));
+    el("button","Escolher outro tema","",()=>{S={ecra:"menu",timer:S.timer};desenhar()});
+    if(S.erros.length){el("h2","Para rever");for(const e of S.erros){const d=el("div",null,"rev");
+      for(const[tag,txt]of[["strong",e.q],["div","Sua resposta: "+(e.o??"sem resposta")],["div","Certa: "+e.c],["div",e.x]]){const x=document.createElement(tag);x.textContent=txt;d.append(x)}}}
+  }
+}
+let convite=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();convite=e;if(S.ecra==="menu")desenhar()});
+addEventListener("appinstalled",()=>{convite=null;if(S.ecra==="menu")desenhar()});
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>S);
+const iniciar=d=>{if(d&&d.ecra){S=d;if(S.ecra==="jogo")S.ini=Date.now()}desenhar()};
+window.claude?.hot?.ready?window.claude.hot.ready(iniciar):iniciar(window.claude?.hot?.data);
+</script>
+</body>
+</html>
