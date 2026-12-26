@@ -19,8 +19,8 @@
 <body>
 <style>
 main{background:var(--bg);border-radius:18px;margin-top:14px!important;margin-bottom:24px!important;width:calc(100% - 24px)}
-input[type=text]{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;width:100%;margin-bottom:10px}
-ol{padding-left:24px}li{margin-bottom:8px}
+textarea,select.sel,input[type=text]{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px;width:100%;margin-bottom:10px}
+select.sel{margin-bottom:6px}ol{padding-left:24px}li{margin-bottom:8px}
 body[data-f="menu"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M40%208%2072%2040%2040%2072%208%2040ZM40%2026%2054%2040%2040%2054%2026%2040Z%27/%3E%3C/svg%3E"),linear-gradient(160deg,#00704a,#12231c) fixed;background-color:#12231c}
 body[data-f="mix"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2020%2020%200%2040%2020%2060%200%2080%2020M0%2060%2020%2040%2040%2060%2060%2040%2080%2060%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2770%27%20r%3D%274%27/%3E%3C/svg%3E"),linear-gradient(160deg,#9b1c31,#3a1d10) fixed;background-color:#3a1d10}
 body[data-f="hist"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M40%2016l6%2017h18l-15%2011%206%2018-15-11-15%2011%206-18-15-11h18Z%27/%3E%3C/svg%3E"),linear-gradient(160deg,#7a4a14,#2e1c0b) fixed;background-color:#2e1c0b}
@@ -41,11 +41,13 @@ button small{display:block;color:var(--mut);font-size:.85rem}
 .barra{height:6px;background:var(--line);border-radius:3px;margin:8px 0 18px;overflow:hidden}.barra i{display:block;height:100%;background:var(--acc)}
 .nota{font-size:3.2rem;font-weight:800;margin:6px 0;color:var(--acc)}
 .rev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.rev.certa{background:var(--ok);border-color:var(--acc)}.rev.errada{background:var(--no);border-color:var(--red)}
 label{display:flex;gap:10px;align-items:center;margin:4px 0 16px}label input{width:20px;height:20px}
 </style>
 <div class="faixa"></div>
 <main id="app" aria-live="polite"></main>
 <script src="perguntas.js"></script>
+<script src="multi.js"></script>
 <script>
 // Formato: [pergunta, resposta CERTA, errada, errada, errada, explicação]
 const NOMES={mix:["Mistura","Sobretudo Moçambique, com um pouco de tudo"],hist:["História de Moçambique","Resistência, luta e independência"],geo:["Geografia e cultura de Moçambique","Províncias, rios, artes e sabores"],geral:["Cultura geral","O mundo à nossa volta"],mat:["Matemática","Cálculo e raciocínio"],agua:["Água e saneamento","Tratamento e saúde"]};
@@ -107,13 +109,17 @@ function seguir(){
   if(++S.i<S.p.length)return nova();
   S.ecra="fim";S.recorde=S.pontos>ler(S.cat);if(S.recorde)gravar(S.cat,S.pontos);desenhar();
 }
+let ultima;
 function desenhar(){
   clearInterval(rel);clearInterval(pulso);clearTimeout(espera);app.textContent="";
+  const chave=[S.ecra,S.i,M.i,M.fase,M.est?.i,M.est?.fase].join();if(chave!==ultima){ultima=chave;scrollTo(0,0)} // topo só quando muda o ecrã
   document.body.dataset.f=S.cat&&S.ecra!=="menu"?S.cat:"menu";
-  if(S.ecra==="menu"){
+  if(S.ecra.startsWith("m-")){desenharMulti()}
+  else if(S.ecra==="menu"){
     el("h1","Sabe Moçambique?");el("p","10 perguntas por ronda. Escolha um tema.","sub");
     for(const k in NOMES){const b=el("button",NOMES[k][0],k==="mix"?"go":"",()=>comecar(k));
       const s=document.createElement("small");s.textContent=NOMES[k][1]+(ler(k)?" · Recorde: "+ler(k):"");if(k==="mix")s.style.color="inherit";b.append(s)}
+    menuMulti();
     el("button","🏆 Ranking","",()=>{S={ecra:"rank",cat:"mix",timer:S.timer};desenhar()});
     el("button",som?"🔊 Som ligado":"🔇 Som desligado","",()=>{som=!som;try{localStorage.setItem("quiz-mz-som",som?"1":"0")}catch(e){}desenhar()});
     const l=el("label"),c=document.createElement("input");c.type="checkbox";c.checked=S.timer;c.onchange=()=>S.timer=c.checked;l.append(c,"Contra-relógio (20 s por pergunta)");
@@ -161,7 +167,7 @@ addEventListener("beforeinstallprompt",e=>{e.preventDefault();convite=e;if(S.ecr
 addEventListener("appinstalled",()=>{convite=null;if(S.ecra==="menu")desenhar()});
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
 window.claude?.hot?.snapshot?.(()=>S);
-const iniciar=d=>{if(d&&d.ecra){S=d;if(S.ecra==="jogo")S.ini=Date.now()}desenhar()};
+const iniciar=d=>{if(d&&d.ecra&&!d.ecra.startsWith("m-")){S=d;if(S.ecra==="jogo")S.ini=Date.now()}desenhar()};
 window.claude?.hot?.ready?window.claude.hot.ready(iniciar):iniciar(window.claude?.hot?.data);
 </script>
 </body>
