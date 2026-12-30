@@ -3,3 +3,7 @@ PWA "Sabe Mocambique?"
 GitHub Pages: criar um repositorio, carregar todos estes ficheiros na raiz,
 Settings > Pages > Deploy from a branch > main / root. Abrir o endereco https no telemovel e instalar.
 Ao alterar ficheiros, mudar a versao em sw.js.
+
+Autor: Gil Vicente Manhavele
+Contacto: gilvicentem1@gmail.com
+Sem internet: abrir o jogo UMA vez com internet e esperar pela mensagem "Guardado neste telemovel".

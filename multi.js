@@ -40,7 +40,7 @@ function escolha(rotulo,opcoes,valor){
 const temas=()=>Object.keys(NOMES).map(k=>[k,NOMES[k][0]]);
 function sortear(cat,n){
   if(cat!=="mix")return tirar(cat,n);
-  const todas=Object.keys(Q),r=[];for(let i=0;i<n;i++)r.push(["hist","geo","hist","geo","geral","mat","agua","port"][i%8]);
+  const todas=Object.keys(Q),r=[];for(let i=0;i<n;i++)r.push(["hist","geo","hist","geo","geral","mat","agua","port","ing","desp","conc","cien"][i%12]);
   return baralhar(todas.flatMap(k=>tirar(k,r.filter(x=>x===k).length)));
 }
 const preparar=lista=>lista.map(q=>({q:q[0],c:q[1],o:baralhar(q.slice(1,5)),x:q[5]||""}));

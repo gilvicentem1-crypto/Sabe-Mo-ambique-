@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b1230">
 <link rel="icon" href="icon-mz-192.png">
 <link rel="apple-touch-icon" href="icon-mz-180.png">
-<meta name="claude:search" content="Jogo de perguntas e respostas em português sobre história, geografia e cultura de Moçambique, cultura geral, matemática, língua portuguesa e água e saneamento. Cada ronda tem perguntas de escolha múltipla, uma escada de prémios de brincar, ajudas e revisão dos erros, num visual de concurso de televisão. Também chamado quiz ou trivia.">
+<meta name="claude:search" content="Jogo de perguntas e respostas em português sobre história, geografia e cultura de Moçambique, cultura geral, matemática, português, inglês, desporto, concursos públicos, ciências e saúde. Cada ronda tem perguntas de escolha múltipla, uma escada de prémios de brincar, ajudas e revisão dos erros, num visual de concurso de televisão. Também chamado quiz ou trivia.">
 <style>
 :root{color-scheme:dark;--bg:#0b1230;--card:#17245c;--ink:#fff;--mut:#b9c3ee;--line:#4c63c9;--acc:#ffc83d;--on:#1b1400;--ok:#137a43;--no:#a51c30;--red:#ff5a6e;--yel:#ffc83d}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.4 system-ui,sans-serif}
@@ -17,14 +17,24 @@
 </head>
 <body>
 <style>
-body[data-f="menu"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M40%208%2072%2040%2040%2072%208%2040ZM40%2026%2054%2040%2040%2054%2026%2040Z%27/%3E%3C/svg%3E"),linear-gradient(160deg,#00704a,#12231c) fixed;background-color:#12231c}
-body[data-f="mix"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2020%2020%200%2040%2020%2060%200%2080%2020M0%2060%2020%2040%2040%2060%2060%2040%2080%2060%27/%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2770%27%20r%3D%274%27/%3E%3C/svg%3E"),linear-gradient(160deg,#9b1c31,#3a1d10) fixed;background-color:#3a1d10}
-body[data-f="hist"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M40%2016l6%2017h18l-15%2011%206%2018-15-11-15%2011%206-18-15-11h18Z%27/%3E%3C/svg%3E"),linear-gradient(160deg,#7a4a14,#2e1c0b) fixed;background-color:#2e1c0b}
-body[data-f="geo"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%2020Q20%200%2040%2020T80%2020M0%2045Q20%2025%2040%2045T80%2045M0%2070Q20%2050%2040%2070T80%2070%27/%3E%3C/svg%3E"),linear-gradient(160deg,#1f6b3a,#0c2b22) fixed;background-color:#0c2b22}
-body[data-f="geral"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Ccircle%20cx%3D%2740%27%20cy%3D%2740%27%20r%3D%2720%27/%3E%3Cellipse%20cx%3D%2740%27%20cy%3D%2740%27%20rx%3D%2734%27%20ry%3D%2710%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%278%27%20r%3D%272%27/%3E%3C/svg%3E"),linear-gradient(160deg,#4b2a85,#1c1136) fixed;background-color:#1c1136}
-body[data-f="mat"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M0%200H80V80H0ZM14%2026h16M22%2018v16M50%2020l14%2014M64%2020%2050%2034M14%2058h16M50%2054h16M50%2064h16%27/%3E%3C/svg%3E"),linear-gradient(160deg,#173f7a,#0a1830) fixed;background-color:#0a1830}
-body[data-f="port"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Ctext%20x%3D%2712%27%20y%3D%2752%27%20font-size%3D%2734%27%3EAa%3C/text%3E%3C/svg%3E"),linear-gradient(160deg,#8a2d5c,#2b0e22) fixed;background-color:#2b0e22}
-body[data-f="agua"]{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2780%27%20height%3D%2780%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-opacity%3D%27.16%27%20stroke-width%3D%272%27%3E%3Cpath%20d%3D%27M22%2012c8%2012%2012%2018%2012%2024a12%2012%200%2001-24%200c0-6%204-12%2012-24ZM40%2066q10-8%2020%200t20%200%27/%3E%3C/svg%3E"),linear-gradient(160deg,#04708c,#06283a) fixed;background-color:#06283a}
+body[data-f="menu"]::before{background-image:url(bg-menu.jpg)}
+body[data-f="mix"]::before{background-image:url(bg-mix.jpg)}
+body[data-f="hist"]::before{background-image:url(bg-hist.jpg)}
+body[data-f="geo"]::before{background-image:url(bg-geo.jpg)}
+body[data-f="geral"]::before{background-image:url(bg-geral.jpg)}
+body[data-f="mat"]::before{background-image:url(bg-mat.jpg)}
+body[data-f="port"]::before{background-image:url(bg-port.jpg)}
+body[data-f="ing"]::before{background-image:url(bg-ing.jpg)}
+body[data-f="desp"]::before{background-image:url(bg-desp.jpg)}
+body[data-f="conc"]::before{background-image:url(bg-conc.jpg)}
+body[data-f="cien"]::before{background-image:url(bg-cien.jpg)}
+body[data-f="agua"]::before{background-image:url(bg-agua.jpg)}
+body::before{content:"";position:fixed;inset:0;background-position:center;background-size:cover;z-index:-2}
+#festa{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+.pergunta,.premio{position:relative;overflow:hidden}.premio::after,.pergunta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#0000 40%,#fff9 50%,#0000 60%);transform:translateX(-100%);animation:brilho 2.8s infinite;pointer-events:none}
+@keyframes brilho{45%,100%{transform:translateX(100%)}}
+.opcao.certa{animation:pisca .5s 3}@keyframes pisca{50%{filter:brightness(1.7);transform:scale(1.03)}}
+.opcao.errada{animation:treme .35s 2}@keyframes treme{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 .faixa{height:6px;background:repeating-linear-gradient(90deg,#00704a 0 36px,#111 36px 48px,var(--yel) 48px 72px,#c8102e 72px 96px)}
 main{max-width:560px;margin:0 auto;padding:12px 14px 32px}
 .cab{display:flex;align-items:center;gap:10px;margin-bottom:14px}.cab span{flex:1;text-align:center;font-weight:700;text-shadow:0 1px 4px #000}
@@ -41,7 +51,7 @@ button small{display:block;color:var(--mut);font-size:.82rem}
 @keyframes entra{from{opacity:0;transform:scale(.94)}}
 .opcao b{color:var(--yel);margin-right:8px}.opcao.certa b,.opcao.escolhida b,.opcao.errada b{color:#fff}
 .ajudas{display:flex;gap:8px;margin:6px 0 12px}.ajudas button{text-align:center;padding:10px 4px;margin:0;font-size:.9rem;border-radius:16px}.ajudas button:disabled{opacity:.35;text-decoration:line-through}
-.grelha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.grelha button{border-radius:20px;text-align:center;margin:0;padding:14px 8px;font-size:.95rem}.grelha .larga{grid-column:1/-1}.grelha i{display:block;font-style:normal;font-size:1.8rem}.grelha .go small{color:var(--on)}
+.grelha{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.grelha button{border-radius:20px;text-align:center;margin:0;padding:6px 6px 10px;font-size:.95rem}.grelha .larga{grid-column:1/-1}.grelha img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:13px;margin-bottom:7px}.grelha .larga img{aspect-ratio:2/1}.banner{display:block;width:100%;aspect-ratio:2/1;border-radius:20px;border:3px solid #fcd116;box-shadow:0 8px 22px #0007}.grelha .go small{color:var(--on)}
 .painel,.rev,ol{background:#0b1230e6;border:1px solid var(--line);border-radius:18px;padding:12px 16px;margin:0 0 10px}ol{padding-left:36px}li{margin-bottom:8px}
 .painel{text-align:center}.rev.certa{background:var(--ok)}.rev.errada{background:var(--no)}
 .nota{font-size:2.6rem;font-weight:800;text-align:center;margin:6px 0;color:var(--acc);text-shadow:0 3px 10px #000}
@@ -49,7 +59,7 @@ textarea,select,input[type=text]{font:inherit;color:#fff;background:#0b1230;bord
 label{display:flex;gap:10px;align-items:center;background:#0b1230cc;border-radius:14px;padding:10px 14px;margin:0 0 10px}label input{width:20px;height:20px}
 .janela{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:9;overflow:auto}
 .janela>div{background:#111a45;border:3px solid var(--yel);border-radius:22px;padding:18px;width:100%;max-width:380px;max-height:92vh;overflow:auto;text-align:center}
-.degrau{display:flex;justify-content:space-between;padding:4px 14px;border-radius:999px;font-variant-numeric:tabular-nums}.degrau.seguro{color:var(--yel);font-weight:700}.degrau.atual{background:#f0a800;color:var(--on);font-weight:800}
+.degrau{display:flex;justify-content:space-between;padding:1px 14px;font-size:.92rem;border-radius:999px;font-variant-numeric:tabular-nums}.degrau.seguro{color:var(--yel);font-weight:700}.degrau.atual{background:#f0a800;color:var(--on);font-weight:800}
 .barra{height:10px;background:#0006;border-radius:5px;overflow:hidden;margin:2px 0 8px}.barra i{display:block;height:100%;background:var(--yel)}
 </style>
 <div class="faixa"></div>
@@ -58,7 +68,7 @@ label{display:flex;gap:10px;align-items:center;background:#0b1230cc;border-radiu
 <script src="multi.js"></script>
 <script>
 // Formato: [pergunta, resposta CERTA, errada, errada, errada, explicação]
-const NOMES={mix:["Mistura","Sobretudo Moçambique, com um pouco de tudo"],hist:["História de Moçambique","Resistência, luta e independência"],geo:["Geografia e cultura de Moçambique","Províncias, rios, artes e sabores"],geral:["Cultura geral","O mundo à nossa volta"],mat:["Matemática","Cálculo e raciocínio"],agua:["Água e saneamento","Tratamento e saúde"],port:["Português","Gramática e vocabulário"]};
+const NOMES={mix:["Mistura","Sobretudo Moçambique, com um pouco de tudo"],hist:["História de Moçambique","Resistência, luta e independência"],geo:["Geografia e cultura de Moçambique","Províncias, rios, artes e sabores"],geral:["Cultura geral","O mundo à nossa volta"],mat:["Matemática","Cálculo e raciocínio"],agua:["Água e saneamento","Tratamento e saúde"],port:["Português","Gramática e vocabulário"],ing:["Inglês","Vocabulário e verbos"],desp:["Desporto","Modalidades, atletas e torneios"],conc:["Concursos públicos","Constituição, EGFAE, informática"],cien:["Ciências naturais e saúde","Corpo, natureza e saúde"]};
 function tirar(k,n){
   let v=[];try{v=JSON.parse(localStorage.getItem("quiz-mz-vistas"))||[]}catch(e){}
   const vistas=new Set(v),novas=baralhar(Q[k].filter(q=>!vistas.has(q[0])));
@@ -86,19 +96,61 @@ const batida=()=>{nota(70,0,.18,"sine",.25);nota(65,.22,.18,"sine",.18);nota(440
 const rufar=()=>{for(let i=0;i<12;i++)nota(110+i*12,i*.075,.09,"sawtooth",.05+i*.006)};
 const somCerto=()=>[523,659,784,1047].forEach((f,i)=>nota(f,i*.09,.3,"triangle",.2));
 const somErro=()=>{nota(196,0,.3,"sawtooth",.18);nota(131,.22,.55,"sawtooth",.18)};
-const PREMIOS=[500,1000,2000,5000,10000,20000,50000,100000,500000,1000000];
-const SEGUROS=[2,6]; // índices das etapas que ficam garantidas
+const PREMIOS=[100,200,300,500,700,1000,1500,2000,3000,5000,7000,10000,15000,20000,30000,40000,50000,60000,80000,100000,125000,150000,200000,250000,300000,400000,500000,650000,800000,1000000];
+const SEGUROS=[9,19]; // índices das etapas que ficam garantidas
 const mt=v=>v.toLocaleString("pt-PT").replace(/\./g," ")+" MT";
 const ganho=()=>S.certas?PREMIOS[S.certas-1]:0;
 const garantido=()=>PREMIOS[[...SEGUROS].reverse().find(i=>i<S.certas)]||0;
 let treino=false,pausa=false;
 const mapa=q=>({q:q[0],c:q[1],o:baralhar(q.slice(1,5)),x:q[5]});
+let voz=true,falado="",inicioFala=0;
+try{voz=localStorage.getItem("quiz-mz-voz")!=="0"}catch(e){}
+let vozes=[],falas=[],adiar,estadoVoz="";
+const lerVozes=()=>{try{vozes=speechSynthesis.getVoices()}catch(e){}};
+lerVozes();try{speechSynthesis.addEventListener("voiceschanged",lerVozes)}catch(e){}
+const escolher=l=>{const n=v=>v.lang.replace("_","-").toLowerCase(),q=(l||"pt-PT").toLowerCase();return vozes.find(v=>n(v)===q)||vozes.find(v=>n(v).startsWith(q.slice(0,2)))};
+const calar=()=>{clearTimeout(adiar);try{speechSynthesis.cancel()}catch(e){}};
+function falar(partes,aviso){
+  calar();
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){aviso?.("Este navegador não tem leitura em voz alta. Abra o jogo no Chrome ou na app instalada, não dentro de outra aplicação.");return}
+  if(!voz&&!aviso)return;inicioFala=Date.now();lerVozes();
+  // no Android, falar logo a seguir a cancel() pode perder a frase: espera um instante
+  adiar=setTimeout(()=>{
+    falas=partes.map(([t,l])=>{const u=new SpeechSynthesisUtterance(t),v=escolher(l);u.lang=v?v.lang:l||"pt-PT";if(v)u.voice=v;u.rate=.95;u.volume=1;return u});
+    if(aviso&&falas[0]){falas[0].onstart=()=>aviso("✅ A voz está a funcionar. Se não ouve, suba o volume de multimédia.");
+      falas[0].onerror=e=>aviso("A voz falhou ("+e.error+"). Instale ou active «Serviços de voz da Google» e a voz em português.")}
+    try{speechSynthesis.resume();falas.forEach(u=>speechSynthesis.speak(u))}catch(e){aviso?.("A voz falhou neste telemóvel.")}
+  },180);
+}
+// o primeiro toque desbloqueia a voz em alguns telemóveis
+addEventListener("pointerdown",()=>{try{const u=new SpeechSynthesisUtterance(" ");u.volume=0;speechSynthesis.speak(u)}catch(e){}},{once:true});
+function testarVoz(){
+  const p=texto("A testar…");let respondeu=false;const aviso=t=>{respondeu=true;p.textContent=t};
+  janela("Testar a voz",[p],[["Fechar","go",calar]]);lerVozes();
+  falar([["Olá! Esta é a voz do jogo Sabe Moçambique.","pt-PT"]],aviso);
+  setTimeout(()=>{if(!respondeu)p.textContent="Sem resposta da voz. Vozes encontradas: "+vozes.length+". No Android: Definições → pesquise «texto para voz» → motor da Google → instalar português. Depois feche e reabra o jogo."},3500);
+}
+const aLer=()=>window.speechSynthesis?.speaking&&Date.now()-inicioFala<30000;
+function frases(q){ // perguntas de inglês: as palavras inglesas são lidas com voz inglesa
+  const en=/«([^»]+)»/.exec(q.q),deIngles=q.q.startsWith("O que significa a palavra inglesa"),paraIngles=q.q.includes("em inglês?")||q.q.startsWith("Qual é o passado simples");
+  const p=deIngles&&en?[["O que significa a palavra inglesa",""],[en[1],"en-GB"]]:[[q.q.replace(/___/g,"espaço em branco"),""]];
+  q.o.forEach((o,k)=>p.push(["Opção "+"ABCD"[k],""],[o,paraIngles?"en-GB":""]));return p;
+}
+function lerEcra(){
+  let chave="",p=null;
+  if(S.ecra==="jogo"){const q=S.p[S.i];
+    if(S.esc!==undefined){chave="r"+S.i+q.q;p=[[S.esc===q.c?"Certo!":"Errado. A resposta certa é: "+q.c,""]]}
+    else if(S.sel===undefined){chave="p"+S.i+q.q;p=frases(q)}
+  }else if((S.ecra==="m-resp"&&M.esc===undefined)||S.ecra==="m-ler"||(S.ecra==="m-org"&&M.fase==="aberta")){const q=M.p[M.i];chave=S.ecra+M.i+q.q;p=frases(q)}
+  else if(S.ecra==="m-jog"&&M.est?.fase==="aberta"&&M.est.q){chave="j"+M.est.i+M.est.q;p=frases({q:M.est.q,o:M.est.o})}
+  if(chave!==falado){falado=chave;p?falar(p):calar()}
+}
 function comecar(c){
   ligarAudio();
   let p;
-  if(c==="mix"){const n={hist:3,geo:2,geral:2,mat:1,agua:1,port:1};p=baralhar(Object.keys(n).flatMap(k=>tirar(k,n[k])))}
-  else p=tirar(c,10);
-  S={ecra:"jogo",cat:c,timer:S.timer,treino,i:0,pontos:0,certas:0,erros:[],tempo:0,ajudas:{},p:p.map(mapa)};
+  if(c==="mix"){const n={hist:5,geo:4,geral:4,mat:3,agua:2,port:4,ing:2,desp:2,conc:2,cien:2};p=baralhar(Object.keys(n).flatMap(k=>tirar(k,n[k])))}
+  else p=tirar(c,30);
+  S={ecra:"jogo",cat:c,timer:S.timer,treino,i:0,pontos:0,certas:0,erros:[],tempo:0,total:p.length,ajudas:{},p:p.map(mapa)};
   nova();
 }
 function nova(){S.esc=undefined;S.sel=undefined;S.fora=[];S.resta=S.timer?30:0;S.ini=Date.now();desenhar()}
@@ -109,7 +161,7 @@ function responder(o){
 }
 function revelar(){
   const q=S.p[S.i],o=S.sel;S.esc=o;
-  if(o===q.c){S.pontos++;S.certas++;somCerto()}else{S.erros.push({q:q.q,o,c:q.c,x:q.x});somErro()}
+  if(o===q.c){S.pontos++;S.certas++;somCerto();setTimeout(()=>festa(90),50)}else{S.erros.push({q:q.q,o,c:q.c,x:q.x});somErro()}
   desenhar();
 }
 function terminar(como){
@@ -117,7 +169,7 @@ function terminar(como){
   S.premio=S.treino?0:como==="errou"?garantido():ganho();
   S.ecra="fim";
   const chave=(S.treino?"":"premio-")+S.cat,v=S.treino?S.pontos:S.premio;
-  S.recorde=v>ler(chave);if(S.recorde)gravar(chave,v);desenhar();
+  S.recorde=v>ler(chave);if(S.recorde)gravar(chave,v);desenhar();if(S.recorde||como==="fim")festa(260);
 }
 // ---------- janelas (confirmações, prémios, ajudas) ----------
 const fecharJanela=()=>{document.querySelector(".janela")?.remove();pausa=false};
@@ -152,6 +204,11 @@ function ajuda(tipo){
 }
 // ---------- botão de voltar ----------
 function menu(){fecharJanela();S={ecra:"menu",timer:S.timer};desenhar()}
+function sobre(){
+  const m=document.createElement("a");m.href="mailto:gilvicentem1@gmail.com";m.textContent="gilvicentem1@gmail.com";m.style.color="var(--yel)";
+  const p=texto("Contacto: ");p.append(m);
+  janela("Sabe Moçambique?",[texto("Autor do jogo: Gil Vicente Manhavele"),p,texto("Perguntas sobre Moçambique e o mundo. Prémios de brincar.")],[["Fechar","go"]]);
+}
 function voltar(){
   if(document.querySelector(".janela"))return fecharJanela();
   if(S.ecra==="jogo")return janela("Sair do jogo?",[texto("Perde o prémio desta ronda.")],[["Continuar a jogar","go"],["Sair","errada",menu]]);
@@ -164,7 +221,7 @@ addEventListener("popstate",()=>{if(S.ecra==="menu")return fecharJanela();voltar
 function marcar(){try{if(!history.state?.jogo)history.pushState({jogo:1},"")}catch(e){}}
 const tabela=c=>{try{return JSON.parse(localStorage.getItem("quiz-mz-rank-"+c))||[]}catch(e){return[]}};
 function registar(nome){
-  const r={nome,pontos:S.pontos,tempo:Math.round(S.tempo/1000),rel:S.timer,premio:S.premio,treino:S.treino,data:new Date().toLocaleDateString("pt")};
+  const r={nome,pontos:S.pontos,tempo:Math.round(S.tempo/1000),rel:S.timer,premio:S.premio,total:S.total,treino:S.treino,data:new Date().toLocaleDateString("pt")};
   const l=[...tabela(S.cat),r].sort((a,b)=>(b.premio||0)-(a.premio||0)||b.pontos-a.pontos||a.tempo-b.tempo).slice(0,10);
   try{localStorage.setItem("quiz-mz-rank-"+S.cat,JSON.stringify(l));localStorage.setItem("quiz-mz-nome",nome)}catch(e){}
   S.guardado=true;S={ecra:"rank",cat:S.cat,timer:S.timer,volta:S};desenhar();
@@ -186,21 +243,27 @@ function desenhar(){
   const cab=el("div",null,"cab"),bt=(t,r,fn)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",r);b.onclick=fn;cab.append(b);return b};
   const vb=bt("←","Voltar",voltar);if(S.ecra==="menu")vb.style.visibility="hidden";
   const tit=document.createElement("span");tit.textContent=S.ecra==="jogo"||S.ecra==="fim"?NOMES[S.cat][0]:"";cab.append(tit);
-  bt(som?"🔊":"🔇","Ligar ou desligar o som",()=>{som=!som;try{localStorage.setItem("quiz-mz-som",som?"1":"0")}catch(e){}cab.lastChild.textContent=som?"🔊":"🔇"});
+  const sb=bt(som?"🔊":"🔇","Ligar ou desligar o som",()=>{som=!som;try{localStorage.setItem("quiz-mz-som",som?"1":"0")}catch(e){}sb.textContent=som?"🔊":"🔇"});
+  const vz=bt(voz?"🗣️":"🤐","Ligar ou desligar a leitura das perguntas",()=>{voz=!voz;try{localStorage.setItem("quiz-mz-voz",voz?"1":"0")}catch(e){}vz.textContent=voz?"🗣️":"🤐";if(voz){falado="";lerEcra()}else calar()});
   if(S.ecra.startsWith("m-")){desenharMulti()}
   else if(S.ecra==="menu"){
+    const bn=document.createElement("img");bn.src="banner.jpg";bn.alt="";bn.className="banner";app.append(bn);
     el("h1","Sabe Moçambique?");
-    el("button","🏆 Prémio até "+mt(PREMIOS[9]),"go",verPremios);
-    el("p","Escolha um tema. 10 etapas, 3 ajudas. Prémios de brincar.","sub").style.textAlign="center";
-    const g=el("div",null,"grelha"),icones={mix:"🎲",hist:"📜",geo:"🗺️",geral:"🌍",mat:"➗",agua:"💧",port:"🔤"};
-    for(const k in NOMES){const b=document.createElement("button"),ic=document.createElement("i");ic.textContent=icones[k];b.append(ic,NOMES[k][0]);
+    el("button","🏆 Prémio até "+mt(PREMIOS[PREMIOS.length-1]),"go",verPremios);
+    el("p","Escolha um tema. 30 etapas, 3 ajudas. Prémios de brincar.","sub").style.textAlign="center";
+    const g=el("div",null,"grelha");
+    for(const k in NOMES){const b=document.createElement("button"),ic=document.createElement("img");ic.src="t-"+k+".jpg";ic.alt="";b.append(ic,NOMES[k][0]);
       if(k==="mix")b.className="go larga";const r=ler("premio-"+k);if(r){const x=document.createElement("small");x.textContent="Recorde: "+mt(r);b.append(x)}
       b.onclick=()=>comecar(k);g.append(b)}
     const caixa=(rotulo,valor,fn)=>{const l=el("label"),c=document.createElement("input");c.type="checkbox";c.checked=valor;c.onchange=()=>fn(c.checked);l.append(c,rotulo)};
     caixa("Contra-relógio (30 s)",S.timer,v=>S.timer=v);
     caixa("Modo treino (sem prémios, não pára nos erros)",treino,v=>treino=v);
+    if(offline)el("p",offline,"painel");
+    el("button","🗣️ Testar a voz","",testarVoz);
     menuMulti();
     el("button","📊 Ranking","",()=>{S={ecra:"rank",cat:"mix",timer:S.timer};desenhar()});
+    el("button","ℹ️ Sobre o jogo","",sobre);
+    el("p","Autor: Gil Vicente Manhavele","sub");
     const pv=el("a","Política de privacidade");pv.href="privacidade.html";pv.style.color="var(--acc)";
     el("p",Object.values(Q).reduce((t,a)=>t+a.length,0)+" perguntas no total.","sub");
     if(convite)el("button","📲 Instalar aplicação","go",async()=>{convite.prompt();await convite.userChoice;convite=null;desenhar()});
@@ -211,6 +274,7 @@ function desenhar(){
     const t=el("p","","sub");t.style.cssText="text-align:center;margin:8px 0 0";
     const info=()=>t.textContent="Etapa "+(S.i+1)+" de "+S.p.length+(S.treino?" · Pontos: "+S.pontos:" · Garantido: "+mt(garantido()))+(S.timer&&!preso?" · ⏱ "+S.resta+" s":"");info();
     el("div",q.q,"pergunta");
+    if(!feito&&!preso&&voz)el("button","🔁 Ouvir outra vez","",()=>falar(frases(q)));
     q.o.forEach((o,k)=>{
       const cls=!feito?(o===S.sel?"escolhida":""):o===q.c?"certa":o===S.esc?"errada":"",fora=S.fora.includes(o);
       const b=el("button",null,"opcao "+cls,()=>responder(o)),l=document.createElement("b");l.textContent="ABCD"[k]+":";
@@ -223,7 +287,7 @@ function desenhar(){
       if(!S.treino&&acertou&&!acabou)el("button","Desistir e levar "+mt(ganho()),"",desistir);
     }else if(preso){el("p","🥁 E a resposta é…","painel");espera=setTimeout(revelar,1200)}
     else{
-      batida();pulso=setInterval(batida,1400);if(S.timer)rel=setInterval(()=>{if(pausa)return;if(--S.resta<=0){fecharJanela();responder(null)}else info()},1000);
+      batida();pulso=setInterval(batida,1400);if(S.timer)rel=setInterval(()=>{if(pausa||aLer())return;if(--S.resta<=0){fecharJanela();responder(null)}else info()},1000);
       if(!S.treino){
         const a=el("div",null,"ajudas");
         for(const[k,r]of[["meio","50:50"],["publico","👥 Público"],["trocar","🔄 Trocar"]]){const b=document.createElement("button");b.textContent=r;b.disabled=!!S.ajudas[k];b.onclick=()=>ajuda(k);a.append(b)}
@@ -238,7 +302,7 @@ function desenhar(){
     sel.onchange=()=>{S.cat=sel.value;desenhar()};app.append(sel);
     const l=tabela(S.cat);
     if(!l.length)el("p","Ainda não há resultados. Jogue uma ronda!");
-    else{const ol=el("ol");for(const r of l){const li=document.createElement("li");li.textContent=r.nome+" — "+(r.treino===false?mt(r.premio)+" · ":"")+r.pontos+"/10 · "+r.tempo+" s"+(r.rel?" ⏱":"")+" · "+r.data;ol.append(li)}}
+    else{const ol=el("ol");for(const r of l){const li=document.createElement("li");li.textContent=r.nome+" — "+(r.treino===false?mt(r.premio)+" · ":"")+r.pontos+"/"+(r.total||10)+" · "+r.tempo+" s"+(r.rel?" ⏱":"")+" · "+r.data;ol.append(li)}}
     el("button","Voltar ao menu","go",menu);
   }else{
     const n=S.p.length,r=S.pontos/n;
@@ -255,6 +319,20 @@ function desenhar(){
     if(S.erros.length){el("h2","Para rever");for(const e of S.erros){const d=el("div",null,"rev");
       for(const[tag,txt]of[["strong",e.q],["div","Sua resposta: "+(e.o??"sem resposta")],["div","Certa: "+e.c],["div",e.x]]){const x=document.createElement(tag);x.textContent=txt;d.append(x)}}}
   }
+}
+const desenharBase=desenhar;desenhar=function(){desenharBase();lerEcra()};
+function festa(n){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  document.getElementById("festa")?.remove();const c=document.createElement("canvas");c.id="festa";c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;document.body.append(c);
+  const g=c.getContext("2d"),k=devicePixelRatio,p=Array.from({length:n},()=>({x:c.width/2,y:c.height*.35,vx:(Math.random()-.5)*14*k,vy:-(Math.random()*13+3)*k,t:(5+Math.random()*7)*k,a:Math.random()*7,c:["#ffc83d","#00a86b","#e01e3c","#fff","#3aa0ff"][Math.random()*5|0]}));
+  let f=0;(function passo(){g.clearRect(0,0,c.width,c.height);for(const q of p){q.x+=q.vx;q.y+=q.vy;q.vy+=.35*k;q.a+=.2;g.save();g.translate(q.x,q.y);g.rotate(q.a);g.fillStyle=q.c;g.fillRect(-q.t/2,-q.t/4,q.t,q.t/2);g.restore()}
+    if(++f<110&&c.isConnected)requestAnimationFrame(passo);else c.remove()})();
+}
+// ---------- guardar para usar sem internet ----------
+let offline="";
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  offline="⏳ A guardar o jogo no telemóvel…";
+  navigator.serviceWorker.ready.then(()=>{offline="✅ Guardado neste telemóvel: já funciona sem internet.";navigator.storage?.persist?.();if(S.ecra==="menu")desenhar()}).catch(()=>{});
 }
 let convite=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();convite=e;if(S.ecra==="menu")desenhar()});
